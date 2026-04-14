@@ -1,0 +1,121 @@
+.site-footer {
+    position: relative;
+    width: 100%;
+    min-height: 360px;
+    overflow: hidden;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    background: #050005;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .footer-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+  
+  .footer-bg .pixel-blast-container {
+    width: 100%;
+    height: 100%;
+  }
+  
+  .footer-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+      linear-gradient(to top, rgba(5, 0, 5, 0.585), rgba(5, 0, 5, 0.45)),
+      radial-gradient(circle at center, rgba(239, 158, 211, 0.08), transparent 60%);
+    pointer-events: none;
+  }
+  
+  .footer-content {
+    position: relative;
+    z-index: 2;
+    width: min(1400px, 92%);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 40px;
+    padding: 64px 0;
+    pointer-events: none;
+  }
+  
+  .footer-left {
+    flex: 1;
+  }
+  
+  .footer-name {
+    margin: 0;
+    color: white;
+    font-size: clamp(2rem, 6vw, 5rem);
+    font-weight: 600;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+  }
+  
+  .footer-right {
+    min-width: 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+  
+  .footer-title {
+    margin: 0;
+    color: #ffffff;
+    font-size: 1.3rem;
+    font-weight: 600;
+  }
+  
+  .footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  
+  .footer-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    pointer-events: auto;
+  }
+  
+  .footer-link:hover {
+    opacity: 0.8;
+    transform: translateX(3px);
+  }
+  
+  @media (max-width: 768px) {
+    .footer-content {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 48px 0;
+    }
+  
+    .footer-right {
+      min-width: unset;
+    }
+  }
+
+  .footer-link img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+    filter: brightness(0) invert(1); /* makes icons white */
+    opacity: 0.9;
+    transition: all 0.25s ease;
+  }
+  
+  .footer-link:hover img {
+    opacity: 1;
+    transform: scale(1.1);
+    filter: brightness(0) invert(1) drop-shadow(0 0 6px rgba(255, 120, 199, 0.6));
+  }

@@ -1,0 +1,388 @@
+.about-page {
+  margin-top: 1rem;
+  margin-bottom: 3rem;
+}
+ 
+.about-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.15fr 1.15fr 1fr;
+  grid-template-areas:
+    "about about portrait"
+    "music services services "
+    "hobbies tools tools ";
+  gap: 1rem;
+}
+ 
+.about-card {
+  max-width: none;
+  margin: 0;
+}
+ 
+.about-main    { grid-area: about;    height: 400px; }
+.portrait-card { grid-area: portrait; height: 400px; }
+.services-card { grid-area: services; height: 100%; }
+.tools-card    { grid-area: tools;    min-height: 240px; }
+.hobbies-card  { grid-area: hobbies;  height: 100%; }
+.music-card    { grid-area: music;    min-height: 470px; }
+ 
+/* ─── BorderGlow card ─────────────────────────────────────────────────────── */
+ 
+.border-glow-card {
+  --edge-proximity: 0;
+  --cursor-angle: 45deg;
+  --edge-sensitivity: 30;
+  --color-sensitivity: calc(var(--edge-sensitivity) + 20);
+  --border-radius: 28px;
+  --glow-padding: 40px;
+  --cone-spread: 25;
+ 
+  position: relative;
+  border-radius: var(--border-radius);
+  isolation: isolate;
+  transform: translate3d(0, 0, 0.01px);
+  display: grid;
+  border: 1px solid rgb(255 255 255 / 15%);
+  background: var(--card-bg, #131011);
+  overflow: visible;
+  box-shadow:
+    rgba(0, 0, 0, 0.1) 0px 1px 2px,
+    rgba(0, 0, 0, 0.1) 0px 2px 4px,
+    rgba(0, 0, 0, 0.1) 0px 4px 8px,
+    rgba(0, 0, 0, 0.1) 0px 8px 16px,
+    rgba(0, 0, 0, 0.1) 0px 16px 32px,
+    rgba(0, 0, 0, 0.1) 0px 32px 64px;
+}
+ 
+.border-glow-card::before,
+.border-glow-card::after,
+.border-glow-card > .edge-light {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  transition: opacity 0.25s ease-out;
+  z-index: -1;
+}
+ 
+/* fade out when not hovered (and not sweep-animating) */
+.border-glow-card:not(:hover):not(.sweep-active)::before,
+.border-glow-card:not(:hover):not(.sweep-active)::after,
+.border-glow-card:not(:hover):not(.sweep-active) > .edge-light {
+  opacity: 0;
+  transition: opacity 0.75s ease-in-out;
+}
+ 
+/* coloured mesh-gradient border */
+.border-glow-card::before {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--card-bg, #060010) 0 100%) padding-box,
+    linear-gradient(rgb(255 255 255 / 0%) 0% 100%) border-box,
+    var(--gradient-one,   radial-gradient(at 80% 55%, hsla(268,100%,76%,1) 0px, transparent 50%)) border-box,
+    var(--gradient-two,   radial-gradient(at 69% 34%, hsla(349,100%,74%,1) 0px, transparent 50%)) border-box,
+    var(--gradient-three, radial-gradient(at  8%  6%, hsla(136,100%,78%,1) 0px, transparent 50%)) border-box,
+    var(--gradient-four,  radial-gradient(at 41% 38%, hsla(192,100%,64%,1) 0px, transparent 50%)) border-box,
+    var(--gradient-five,  radial-gradient(at 86% 85%, hsla(186,100%,74%,1) 0px, transparent 50%)) border-box,
+    var(--gradient-six,   radial-gradient(at 82% 18%, hsla( 52,100%,65%,1) 0px, transparent 50%)) border-box,
+    var(--gradient-seven, radial-gradient(at 51%  4%, hsla( 12,100%,72%,1) 0px, transparent 50%)) border-box,
+    var(--gradient-base,  linear-gradient(#c299ff 0 100%)) border-box;
+ 
+  opacity: calc(
+    (var(--edge-proximity) - var(--color-sensitivity)) /
+    (100 - var(--color-sensitivity))
+  );
+ 
+  -webkit-mask-image: conic-gradient(
+    from var(--cursor-angle) at center,
+    black calc(var(--cone-spread) * 1%),
+    transparent calc((var(--cone-spread) + 15) * 1%),
+    transparent calc((100 - var(--cone-spread) - 15) * 1%),
+    black calc((100 - var(--cone-spread)) * 1%)
+  );
+  mask-image: conic-gradient(
+    from var(--cursor-angle) at center,
+    black calc(var(--cone-spread) * 1%),
+    transparent calc((var(--cone-spread) + 15) * 1%),
+    transparent calc((100 - var(--cone-spread) - 15) * 1%),
+    black calc((100 - var(--cone-spread)) * 1%)
+  );
+}
+ 
+/* coloured mesh-gradient background fill near edges */
+.border-glow-card::after {
+  border: 1px solid transparent;
+  background:
+    var(--gradient-one,   radial-gradient(at 80% 55%, hsla(268,100%,76%,1) 0px, transparent 50%)) padding-box,
+    var(--gradient-two,   radial-gradient(at 69% 34%, hsla(349,100%,74%,1) 0px, transparent 50%)) padding-box,
+    var(--gradient-three, radial-gradient(at  8%  6%, hsla(136,100%,78%,1) 0px, transparent 50%)) padding-box,
+    var(--gradient-four,  radial-gradient(at 41% 38%, hsla(192,100%,64%,1) 0px, transparent 50%)) padding-box,
+    var(--gradient-five,  radial-gradient(at 86% 85%, hsla(186,100%,74%,1) 0px, transparent 50%)) padding-box,
+    var(--gradient-six,   radial-gradient(at 82% 18%, hsla( 52,100%,65%,1) 0px, transparent 50%)) padding-box,
+    var(--gradient-seven, radial-gradient(at 51%  4%, hsla( 12,100%,72%,1) 0px, transparent 50%)) padding-box,
+    var(--gradient-base,  linear-gradient(#c299ff 0 100%)) padding-box;
+ 
+  -webkit-mask-image:
+    linear-gradient(to bottom, black, black),
+    radial-gradient(ellipse at 50% 50%, black 40%, transparent 65%),
+    radial-gradient(ellipse at 66% 66%, black 5%, transparent 40%),
+    radial-gradient(ellipse at 33% 33%, black 5%, transparent 40%),
+    radial-gradient(ellipse at 66% 33%, black 5%, transparent 40%),
+    radial-gradient(ellipse at 33% 66%, black 5%, transparent 40%),
+    conic-gradient(from var(--cursor-angle) at center, transparent 5%, black 15%, black 85%, transparent 95%);
+  mask-image:
+    linear-gradient(to bottom, black, black),
+    radial-gradient(ellipse at 50% 50%, black 40%, transparent 65%),
+    radial-gradient(ellipse at 66% 66%, black 5%, transparent 40%),
+    radial-gradient(ellipse at 33% 33%, black 5%, transparent 40%),
+    radial-gradient(ellipse at 66% 33%, black 5%, transparent 40%),
+    radial-gradient(ellipse at 33% 66%, black 5%, transparent 40%),
+    conic-gradient(from var(--cursor-angle) at center, transparent 5%, black 15%, black 85%, transparent 95%);
+ 
+  -webkit-mask-composite: xor;
+  mask-composite: subtract, add, add, add, add, add;
+  opacity: calc(
+    var(--fill-opacity, 0.5) *
+    (var(--edge-proximity) - var(--color-sensitivity)) /
+    (100 - var(--color-sensitivity))
+  );
+  mix-blend-mode: soft-light;
+}
+ 
+/* outer glow layer wrapper */
+.border-glow-card > .edge-light {
+  inset: calc(var(--glow-padding) * -1);
+  pointer-events: none;
+  z-index: 1;
+ 
+  -webkit-mask-image: conic-gradient(
+    from var(--cursor-angle) at center,
+    black 2.5%, transparent 10%, transparent 90%, black 97.5%
+  );
+  mask-image: conic-gradient(
+    from var(--cursor-angle) at center,
+    black 2.5%, transparent 10%, transparent 90%, black 97.5%
+  );
+ 
+  opacity: calc(
+    (var(--edge-proximity) - var(--edge-sensitivity)) /
+    (100 - var(--edge-sensitivity))
+  );
+  mix-blend-mode: plus-lighter;
+}
+ 
+/* actual glow — box-shadow version (matches BorderGlow.css exactly) */
+.border-glow-card > .edge-light::before {
+  content: "";
+  position: absolute;
+  inset: var(--glow-padding);
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0  1px var(--glow-color,     hsl(40deg 80% 80% / 100%)),
+    inset 0 0 1px  0  var(--glow-color-60, hsl(40deg 80% 80% /  60%)),
+    inset 0 0 3px  0  var(--glow-color-50, hsl(40deg 80% 80% /  50%)),
+    inset 0 0 6px  0  var(--glow-color-40, hsl(40deg 80% 80% /  40%)),
+    inset 0 0 15px 0  var(--glow-color-30, hsl(40deg 80% 80% /  30%)),
+    inset 0 0 25px 2px var(--glow-color-20, hsl(40deg 80% 80% / 20%)),
+    inset 0 0 50px 2px var(--glow-color-10, hsl(40deg 80% 80% / 10%)),
+          0 0 1px  0   var(--glow-color-60, hsl(40deg 80% 80% /  60%)),
+          0 0 3px  0   var(--glow-color-50, hsl(40deg 80% 80% /  50%)),
+          0 0 6px  0   var(--glow-color-40, hsl(40deg 80% 80% /  40%)),
+          0 0 15px 0   var(--glow-color-30, hsl(40deg 80% 80% /  30%)),
+          0 0 25px 2px var(--glow-color-20, hsl(40deg 80% 80% /  20%)),
+          0 0 50px 2px var(--glow-color-10, hsl(40deg 80% 80% /  10%));
+}
+ 
+.border-glow-inner {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: auto;
+  z-index: 1;
+  min-height: 100%;
+}
+ 
+/* ─── Content styles ──────────────────────────────────────────────────────── */
+ 
+.card-section,
+.music-player{
+  padding: 2rem;
+  color: white;
+  height: 100%;
+}
+
+
+.about-content{
+  padding: 0rem 2rem 2rem 2rem;
+  color: white;
+  height: 100%;
+}
+
+
+
+.portrait-wrap {
+  padding: 0rem 2rem 2rem 2rem;
+  color: white;
+  height: 100%;
+}
+ 
+.about-kicker,
+.music-kicker,
+.mini-label {
+  color: #f68cbc;
+  opacity: 0.8;
+  margin-bottom: 1rem;
+}
+
+.about-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap; 
+  margin-bottom: 2rem;/* prevents breaking on small screens */
+}
+
+
+
+ 
+.about-title {
+  font-size: clamp(1.5rem, 4vw, 3rem);
+  line-height: 0.95;
+  margin:0;
+}
+ 
+.about-text {
+  color: #ddd;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+ 
+.about-tags,
+.pill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+ 
+.about-tags span,
+.pill-list span {
+  padding: 0.65rem 0.95rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 8%);
+  border: 1px solid rgb(255 255 255 / 10%);
+  color: #eee;
+}
+ 
+.card-heading {
+  font-size: 2rem;
+  line-height: 1;
+  margin: 0 0 1.25rem;
+}
+ 
+.portrait-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+ 
+.portrait-image {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  object-fit: cover;
+  border-radius: 20px;
+  border: 1px solid rgb(255 255 255 / 8%);
+  background: #111;
+  opacity: 0.8;
+}
+ 
+.portrait-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.92rem;
+  color: rgb(255 255 255 / 72%);
+  background: rgb(255 255 255 / 6%);
+  border-radius: 14px;
+  padding: 0.8rem 0.95rem;
+}
+ 
+.music-player {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+ 
+.music-title {
+  margin: 0;
+  font-size: 1.6rem;
+}
+ 
+.music-track {
+  color: rgb(255 255 255 / 75%);
+  margin-top: 0.35rem;
+}
+ 
+.music-embed {
+  flex: 1;
+  min-height: 300px;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 8%);
+  background: #000;
+}
+ 
+.music-embed iframe {
+  border: 0;
+  width: 100%;
+  height: 100%;
+}
+ 
+/* ─── Responsive ──────────────────────────────────────────────────────────── */
+ 
+@media (max-width: 980px) {
+  .about-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "about about"
+      "portrait tools"
+      "services services"
+      "hobbies music";
+  }
+ 
+  .portrait-card,
+  .music-card {
+    min-height: 380px;
+  }
+}
+ 
+@media (max-width: 700px) {
+  .about-page { padding: 1rem; }
+ 
+  .about-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "portrait"
+      "about"
+      "services"
+      "tools"
+      "hobbies"
+      "music";
+  }
+ 
+  .about-title {
+    font-size: clamp(2.3rem, 12vw, 4rem);
+  }
+ 
+  .portrait-card,
+  .music-card,
+  .services-card,
+  .tools-card,
+  .hobbies-card {
+    min-height: auto;
+  }
+ 
+  .music-embed { min-height: 220px; }
+}
+

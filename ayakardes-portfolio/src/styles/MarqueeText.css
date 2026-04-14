@@ -1,0 +1,59 @@
+.marquee-section {
+    position: relative;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    overflow: hidden;
+    cursor: grab;
+    user-select: none;
+    background: transparent;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+  
+  .marquee-section.dragging {
+    cursor: grabbing;
+  }
+  
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+  }
+  
+  .marquee-group {
+    display: flex;
+    flex-shrink: 0;
+    width: max-content;
+  }
+  
+  .marquee-group span {
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-size: clamp(2rem, 10vw, 2rem);
+    font-weight: 800;
+    text-transform: uppercase;
+    color: #f68cbc;
+    letter-spacing: 0.04em;
+    padding-right: 2rem;
+    line-height: 1;
+  }
+  
+  .marquee-fade {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 8rem;
+    z-index: 2;
+    pointer-events: none;
+  }
+  
+  .marquee-fade-left {
+    left: 0;
+    background: linear-gradient(to right, #0f0f0f, transparent 100%);
+  }
+  
+  .marquee-fade-right {
+    right: 0;
+    background: linear-gradient(to left, #0f0f0f, transparent 100%);
+  }

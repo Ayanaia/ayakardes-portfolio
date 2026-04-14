@@ -1,0 +1,39 @@
+.circular-text {
+  margin: 0 auto;
+  border-radius: 50%;
+  width: 200px;
+  position: relative;
+  height: 200px;
+  font-weight: bold;
+  color: #fff;
+  font-weight: 900;
+  text-align: center;
+  cursor: pointer;
+  transform-origin: 50% 50%;
+  -webkit-transform-origin: 50% 50%;
+}
+
+.circular-text span {
+  position: absolute;
+  display: inline-block;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  font-size: 24px;
+  transition: all 0.5s cubic-bezier(0, 0, 0, 1);
+}
+
+/* Header: compact circle, match site branding */
+.circular-text.header-circular-brand {
+  width: 95px;
+  height: 95px;
+  margin: 0;
+  color: #f68cbc;
+  font-weight: 900;
+}
+
+.circular-text.header-circular-brand span {
+  font-size: 13px;
+  font-weight: 900;
+}
